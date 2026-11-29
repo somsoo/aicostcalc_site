@@ -60,7 +60,7 @@
           "name": "가격은 언제 기준인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "기본 가격은 각 공급사의 공식 가격 페이지에 나온 표준 종량제 달러 가격이고, 마지막 확인일은 2026년 11월 1일 입니다. 홈서버가 매주 공식 가격 페이지를 다시 읽고, 바뀐 가격이 이틀에 걸쳐 같게 확인되면 계산기와 안내 페이지에 자동으로 반영합니다. 예산을 정하기 전에는 공급사 페이지를 다시 확인하거나, 모델 목록의 직접 입력한 가격으로 계산하세요."
+            "text": "기본 가격은 각 공급사의 공식 가격 페이지에 나온 표준 종량제 달러 가격이고, 마지막 확인일은 2026년 11월 1일입니다. 홈서버가 매주 공식 가격 페이지를 다시 읽고, 바뀐 가격이 이틀에 걸쳐 같게 확인되면 계산기와 안내 페이지에 자동으로 반영합니다. 예산을 정하기 전에는 공급사 페이지를 다시 확인하거나, 모델 목록의 직접 입력한 가격으로 계산하세요."
           }
         },
         {
@@ -186,7 +186,7 @@ tr.sel td{background:#eff4ff;font-weight:700}
   }
 </style>
 <!-- KIRO:VALUES START -->
-<script type="application/json" id="kiro-values">{"app":"aicostcalc_site","checked":"2026-11-01","soft_days":30,"hard_days":60,"grace_days":31,"status":"ok","values":{"astra_i":10,"astra_o":50,"astra_li":20,"astra_lx":75,"astra_lo":272000,"sol_i":2,"sol_o":10,"sol_li":4,"sol_lx":15,"sol_lo":272000,"luna_i":0.1,"luna_o":0.5,"luna_li":0.2,"luna_lx":0.75,"luna_lo":272000,"fable51_i":10,"fable51_o":50,"opus55_i":4,"opus55_o":20,"sonnet55_i":2,"sonnet55_o":10,"haiku55_i":0.1,"haiku55_o":0.5,"haiku55_lo":100000,"haiku55_li":0.5,"haiku55_lx":2.5,"haiku45_i":1,"haiku45_o":5,"g31pro_i":2,"g31pro_o":12,"g31pro_li":4,"g31pro_lx":18,"g31pro_lo":200000,"g38f_i":0.75,"g38f_o":3.75,"g35fl_i":0.3,"g35fl_o":2.5,"g25f_i":0.3,"g25f_o":2.5,"g25fl_i":0.1,"g25fl_o":0.4,"g38f_2026_i":0.75,"g38f_2026_o":3.75,"g38f_ch_i":1.5,"g38f_ch_o":7.5},"next":{"from":"2027-01-01","values":{"g38f_i":1.5,"g38f_o":7.5}}}</script>
+<script type="application/json" id="kiro-values">{"app":"aicostcalc_site","checked":"2026-11-01","soft_days":30,"hard_days":60,"grace_days":31,"status":"ok","values":{"astra_i":10,"astra_o":50,"astra_li":20,"astra_lx":75,"astra_lo":272000,"sol_i":2,"sol_o":10,"sol_li":4,"sol_lx":15,"sol_lo":272000,"luna_i":0.05,"luna_o":0.25,"luna_li":0.2,"luna_lx":0.75,"luna_lo":272000,"fable51_i":10,"fable51_o":50,"opus55_i":4,"opus55_o":20,"sonnet55_i":2,"sonnet55_o":10,"haiku55_i":0.1,"haiku55_o":0.5,"haiku55_lo":100000,"haiku55_li":0.5,"haiku55_lx":2.5,"haiku45_i":1,"haiku45_o":5,"g31pro_i":2,"g31pro_o":12,"g31pro_li":4,"g31pro_lx":18,"g31pro_lo":200000,"g38f_i":0.75,"g38f_o":3.75,"g35fl_i":0.3,"g35fl_o":2.5,"g25f_i":0.3,"g25f_o":2.5,"g25fl_i":0.1,"g25fl_o":0.4,"g38f_2026_i":0.75,"g38f_2026_o":3.75,"g38f_ch_i":1.5,"g38f_ch_o":7.5},"next":{"from":"2027-01-01","values":{"g38f_i":1.5,"g38f_o":7.5}}}</script>
 <script>/* Kiro value guard v1 (2026-11-01). Values come from #kiro-values, written by the home server's value watcher.
    window.KIRO_V = values in force today (a scheduled "next" set applies from its date).
    Elements carrying data-v (value or =expression) and data-f (format) are re-rendered from those values;
@@ -258,6 +258,10 @@ tr.sel td{background:#eff4ff;font-weight:700}
     round: function (x, n) { var p = Math.pow(10, n || 0); return Math.floor(Math.abs(x) * p + 0.5) / p * (x < 0 ? -1 : 1); },
     floor: Math.floor, ceil: Math.ceil, min: Math.min, max: Math.max, abs: Math.abs
   };
+  try {
+    var dv = D.derived || {};
+    for (var dk in dv) if (own(dv, dk)) { var dx = ev(dv[dk]); if (dx !== undefined) V[dk] = dx; }
+  } catch (e) {}
   function ev(expr) {
     expr = String(expr || '');
     if (expr.charAt(0) !== '=') return lookup(expr);
@@ -272,6 +276,11 @@ tr.sel td{background:#eff4ff;font-weight:700}
     for (var i = 0; i < els.length; i++) {
       var t = F(ev(els[i].getAttribute('data-v')), els[i].getAttribute('data-f') || 'raw');
       if (t !== null && els[i].textContent !== t) els[i].textContent = t;
+    }
+    var sh = doc.querySelectorAll('kv-if[data-show]');
+    for (var k = 0; k < sh.length; k++) {
+      var x = ev(sh[k].getAttribute('data-show'));
+      if (x !== undefined) sh[k].hidden = !(x > 0);
     }
   }
   function notice() {

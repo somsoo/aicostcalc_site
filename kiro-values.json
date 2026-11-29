@@ -180,7 +180,7 @@
    "map": "x*1000"
   },
   "luna_i": {
-   "v": 0.1,
+   "v": 0.05,
    "label": "OpenAI gpt-6-luna 입력",
    "unit": "USD/1M",
    "src": "openai",
@@ -191,7 +191,7 @@
    "show": "usd"
   },
   "luna_o": {
-   "v": 0.5,
+   "v": 0.25,
    "label": "OpenAI gpt-6-luna 출력",
    "unit": "USD/1M",
    "src": "openai",

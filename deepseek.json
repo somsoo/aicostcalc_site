@@ -3,24 +3,24 @@
     "name": "deepseek-flash OFF-PEAK",
     "input": 0.15,
     "output": 0.6,
-    "date": "2026-12-25"
+    "date": "2026-12-29"
   },
   {
     "name": "deepseek-flash PEAK",
     "input": 0.3,
     "output": 1.2,
-    "date": "2026-12-25"
+    "date": "2026-12-29"
   },
   {
     "name": "deepseek-v4-pro OFF-PEAK",
     "input": 0.66,
     "output": 1.98,
-    "date": "2026-12-25"
+    "date": "2026-12-29"
   },
   {
     "name": "deepseek-v4-pro PEAK",
     "input": 1.32,
     "output": 3.96,
-    "date": "2026-12-25"
+    "date": "2026-12-29"
   }
 ]
